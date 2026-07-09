@@ -46,3 +46,11 @@ std::size_t BloomFilter::BitCount() const { return bitCount_; }
 
 std::size_t BloomFilter::HashCount() const { return hashCount_; }
 
+bool BloomFilter::TestBit(std::size_t index) const {
+    return (bits_[index / 64] >> (index % 64)) & 1ULL;
+}
+
+void BloomFilter::SetBit(std::size_t index) {
+    bits_[index / 64] |= 1ULL << (index % 64);
+}
+
