@@ -69,3 +69,10 @@ bool BloomFilter::MightContain(std::string_view key) const {
     return true;
 }
 
+void BloomFilter::Add(std::string_view key) {
+    for (std::size_t i = 0; i < hashCount_; ++i) {
+        SetBit(Index(key, i));
+    }
+    ++itemCount_;
+}
+
