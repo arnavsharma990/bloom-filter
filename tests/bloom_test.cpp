@@ -12,3 +12,9 @@ int main() {
         assert(filter.HashCount() == 7);
     }
 
+    {
+        bloom::BloomFilter filter(100, 0.05);
+        assert(!filter.MightContain("anything"));
+        assert(!filter.MightContain(""));
+    }
+
