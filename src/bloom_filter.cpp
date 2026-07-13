@@ -60,3 +60,12 @@ std::size_t BloomFilter::Index(std::string_view key, std::size_t i) const {
     return static_cast<std::size_t>((h1 + i * h2) % bitCount_);
 }
 
+bool BloomFilter::MightContain(std::string_view key) const {
+    for (std::size_t i = 0; i < hashCount_; ++i) {
+        if (!TestBit(Index(key, i))) {
+            return false;
+        }
+    }
+    return true;
+}
+
