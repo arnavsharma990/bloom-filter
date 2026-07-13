@@ -54,3 +54,9 @@ void BloomFilter::SetBit(std::size_t index) {
     bits_[index / 64] |= 1ULL << (index % 64);
 }
 
+std::size_t BloomFilter::Index(std::string_view key, std::size_t i) const {
+    const std::uint64_t h1 = Fnv1a(key);
+    const std::uint64_t h2 = Mix(h1) | 1ULL;  // odd stride covers the whole array
+    return static_cast<std::size_t>((h1 + i * h2) % bitCount_);
+}
+
