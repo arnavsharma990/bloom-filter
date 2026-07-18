@@ -18,3 +18,13 @@ int main() {
         assert(!filter.MightContain(""));
     }
 
+    {
+        bloom::BloomFilter filter(100, 0.05);
+        for (int i = 0; i < 100; ++i) {
+            filter.Add("key-" + std::to_string(i));
+        }
+        for (int i = 0; i < 100; ++i) {
+            assert(filter.MightContain("key-" + std::to_string(i)));
+        }
+    }
+
