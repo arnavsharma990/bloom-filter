@@ -76,3 +76,5 @@ void BloomFilter::Add(std::string_view key) {
     ++itemCount_;
 }
 
+std::size_t BloomFilter::ItemCount() const { return itemCount_; }
+
