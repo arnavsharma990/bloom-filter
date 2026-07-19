@@ -28,3 +28,11 @@ int main() {
         }
     }
 
+    {
+        bloom::BloomFilter filter(10, 0.1);
+        assert(filter.ItemCount() == 0);
+        filter.Add("a");
+        filter.Add("b");
+        assert(filter.ItemCount() == 2);
+    }
+
