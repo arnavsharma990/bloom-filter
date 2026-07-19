@@ -36,7 +36,7 @@ BloomFilter::BloomFilter(std::size_t expectedItems, double falsePositiveRate) {
     const double bitsPerItem = -std::log(falsePositiveRate) / (ln2 * ln2);
 
     bitCount_ = std::max<std::size_t>(
-        64, static_cast<std::size_t>(std::ceil(bitsPerItem * expectedItems)));
+        64, static_cast<std::size_t>(std::ceil(bitsPerItem * std::max<std::size_t>(1, expectedItems))));
     hashCount_ = std::max<std::size_t>(
         1, static_cast<std::size_t>(std::round(bitsPerItem * ln2)));
     bits_.assign((bitCount_ + 63) / 64, 0);
