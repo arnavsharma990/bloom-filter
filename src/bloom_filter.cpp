@@ -32,8 +32,9 @@ std::uint64_t Mix(std::uint64_t x) {
 }  // namespace
 
 BloomFilter::BloomFilter(std::size_t expectedItems, double falsePositiveRate) {
+    const double fp = std::clamp(falsePositiveRate, 1e-9, 0.5);
     const double ln2 = std::log(2.0);
-    const double bitsPerItem = -std::log(falsePositiveRate) / (ln2 * ln2);
+    const double bitsPerItem = -std::log(fp) / (ln2 * ln2);
 
     bitCount_ = std::max<std::size_t>(
         64, static_cast<std::size_t>(std::ceil(bitsPerItem * std::max<std::size_t>(1, expectedItems))));
