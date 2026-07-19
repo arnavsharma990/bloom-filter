@@ -48,3 +48,10 @@ int main() {
         assert(filter.EstimatedFalsePositiveRate() < 1.0);
     }
 
+    {
+        bloom::BloomFilter filter(0, 0.01);
+        assert(filter.BitCount() >= 64);
+        filter.Add("x");
+        assert(filter.MightContain("x"));
+    }
+
