@@ -78,3 +78,10 @@ void BloomFilter::Add(std::string_view key) {
 
 std::size_t BloomFilter::ItemCount() const { return itemCount_; }
 
+double BloomFilter::EstimatedFalsePositiveRate() const {
+    const double fill =
+        static_cast<double>(itemCount_ * hashCount_) / static_cast<double>(bitCount_);
+    return std::pow(1.0 - std::exp(-fill), static_cast<double>(hashCount_));
+}
+
+}  // namespace bloom
