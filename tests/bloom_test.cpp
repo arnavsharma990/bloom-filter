@@ -36,3 +36,15 @@ int main() {
         assert(filter.ItemCount() == 2);
     }
 
+    {
+        bloom::BloomFilter filter(100, 0.05);
+        const double empty = filter.EstimatedFalsePositiveRate();
+        assert(empty == 0.0);
+
+        for (int i = 0; i < 100; ++i) {
+            filter.Add(std::to_string(i));
+        }
+        assert(filter.EstimatedFalsePositiveRate() > empty);
+        assert(filter.EstimatedFalsePositiveRate() < 1.0);
+    }
+
