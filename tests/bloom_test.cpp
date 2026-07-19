@@ -55,3 +55,13 @@ int main() {
         assert(filter.MightContain("x"));
     }
 
+    {
+        bloom::BloomFilter low(100, 0.0);
+        assert(low.HashCount() >= 1);
+        assert(low.BitCount() >= 64);
+
+        bloom::BloomFilter high(100, 1.5);
+        assert(high.HashCount() >= 1);
+        assert(high.BitCount() >= 64);
+    }
+
