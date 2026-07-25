@@ -65,3 +65,11 @@ int main() {
         assert(high.BitCount() >= 64);
     }
 
+    {
+        bloom::BloomFilter filter(10, 0.1);
+        filter.Add("dup");
+        filter.Add("dup");
+        assert(filter.MightContain("dup"));
+        assert(filter.ItemCount() == 2);
+    }
+
