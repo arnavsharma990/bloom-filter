@@ -81,3 +81,13 @@ int main() {
         assert(!filter.MightContain(std::string(4096, 'y')));
     }
 
+    {
+        bloom::BloomFilter filter(10000, 0.01);
+        for (int i = 0; i < 10000; ++i) {
+            filter.Add("stress-" + std::to_string(i));
+        }
+        for (int i = 0; i < 10000; ++i) {
+            assert(filter.MightContain("stress-" + std::to_string(i)));
+        }
+    }
+
