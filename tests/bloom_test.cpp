@@ -73,3 +73,11 @@ int main() {
         assert(filter.ItemCount() == 2);
     }
 
+    {
+        bloom::BloomFilter filter(1000, 0.01);
+        const std::string longKey(4096, 'x');
+        filter.Add(longKey);
+        assert(filter.MightContain(longKey));
+        assert(!filter.MightContain(std::string(4096, 'y')));
+    }
+
