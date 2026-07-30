@@ -106,3 +106,9 @@ int main() {
         assert(falsePositives < 500);  // comfortably below 5x the target
     }
 
+    {
+        bloom::BloomFilter filter(1, 0.01);
+        filter.Add("only");
+        assert(filter.MightContain("only"));
+    }
+}
