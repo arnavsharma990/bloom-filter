@@ -91,3 +91,18 @@ int main() {
         }
     }
 
+    {
+        bloom::BloomFilter filter(1000, 0.01);
+        for (int i = 0; i < 1000; ++i) {
+            filter.Add("item-" + std::to_string(i));
+        }
+
+        std::size_t falsePositives = 0;
+        for (int i = 0; i < 10000; ++i) {
+            if (filter.MightContain("absent-" + std::to_string(i))) {
+                ++falsePositives;
+            }
+        }
+        assert(falsePositives < 500);  // comfortably below 5x the target
+    }
+
