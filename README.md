@@ -26,3 +26,11 @@ ctest --test-dir build --output-on-failure
 - `src/bloom_filter.cpp` - implementation
 - `tests/bloom_test.cpp` - assert-based test suite
 
+## Tuning
+
+- Size for the number of items you will insert, not the number you have now:
+  a filter filled past its design point degrades quickly.
+- `EstimatedFalsePositiveRate()` reports the rate for the current fill, which
+  is useful for deciding when to rebuild the filter.
+- False positives are possible, false negatives are not: `MightContain`
+  returning true means "maybe", returning false means "definitely not".
